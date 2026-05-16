@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Євробачення "Обо всем понемногу🍉"</title>
+    <style>
+      :root {
+        --bg: #050816;
+        --panel: rgba(12, 18, 38, 0.84);
+        --line: rgba(255, 255, 255, 0.14);
+        --line-soft: rgba(255, 255, 255, 0.08);
+        --text: #f7f8ff;
+        --muted: #b7bfdc;
+        --pink: #ff3d9a;
+        --cyan: #35e4ff;
+        --lime: #b2ff5b;
+        --gold: #ffd56a;
+        --silver: #c7d1f2;
+        --bronze: #ff9a62;
+        --shadow: 0 24px 80px rgba(0, 0, 0, 0.38);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        color: var(--text);
+        font-family: "Segoe UI Variable Text", "Trebuchet MS", sans-serif;
+        background:
+          radial-gradient(circle at top left, rgba(255, 61, 154, 0.32), transparent 28%),
+          radial-gradient(circle at top right, rgba(53, 228, 255, 0.28), transparent 24%),
+          radial-gradient(circle at 20% 80%, rgba(178, 255, 91, 0.14), transparent 24%),
+          linear-gradient(135deg, #040611 0%, #0a0f26 40%, #070b19 100%);
+      }
+
+      body::before,
+      body::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+      }
+
+      body::before {
+        background:
+          linear-gradient(115deg, transparent 0 42%, rgba(255, 61, 154, 0.08) 42% 44%, transparent 44% 100%),
+          linear-gradient(295deg, transparent 0 55%, rgba(53, 228, 255, 0.08) 55% 57%, transparent 57% 100%);
+        mix-blend-mode: screen;
+      }
+
+      body::after {
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        background-size: 48px 48px;
+        mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85), transparent 96%);
+      }
+
+      .shell {
+        width: min(1240px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 28px 0 72px;
+      }
+
+      .hero,
+      .panel,
+      .stat-card,
+      .podium-card {
+        border: 1px solid var(--line);
+        background: var(--panel);
+        backdrop-filter: blur(14px);
+        box-shadow: var(--shadow);
+      }
+
+      .hero {
+        position: relative;
+        overflow: hidden;
+        display: grid;
+        grid-template-columns: 1.35fr 0.95fr;
+        gap: 24px;
+        padding: 28px;
+        border-radius: 28px;
+        background:
+          linear-gradient(145deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.02)),
+          linear-gradient(160deg, rgba(5, 8, 22, 0.95), rgba(13, 18, 37, 0.88));
+      }
+
+      .hero::before {
+        content: "Eurovision Fan Matrix";
+        position: absolute;
+        right: -30px;
+        top: 18px;
+        transform: rotate(8deg);
+        font: 900 0.88rem/1 "Arial Black", "Bahnschrift", sans-serif;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.14);
+      }
+
+      .eyebrow,
+      .section-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 14px;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 999px;
+        font: 700 0.76rem/1 "Arial Black", "Bahnschrift", sans-serif;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--muted);
+        background: rgba(255, 255, 255, 0.04);
+      }
+
+      .eyebrow::before,
+      .section-tag::before {
+        content: "";
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--pink), var(--cyan));
+        box-shadow: 0 0 18px rgba(255, 61, 154, 0.65);
+      }
+
+      h1,
+      h2,
+      h3 {
+        margin: 0;
+        font-family: "Arial Black", "Bahnschrift", "Franklin Gothic Medium", sans-serif;
+        font-weight: 900;
+        letter-spacing: 0.02em;
+      }
+
+      h1 {
+        margin-top: 18px;
+        font-size: clamp(2.6rem, 6vw, 5rem);
+        line-height: 0.95;
+        text-transform: uppercase;
+      }
+
+      .hero p,
+      .panel-head p,
+      .panel-note {
+        color: var(--muted);
+        line-height: 1.65;
+      }
+
+      .hero p {
+        margin: 16px 0 0;
+        max-width: 64ch;
+        font-size: 1.02rem;
+      }
+
+      .hero-accent {
+        display: inline-block;
+        padding: 0 0.18em;
+        color: var(--lime);
+      }
+
+      .hero-stats {
+        display: grid;
+        gap: 14px;
+      }
+
+      .stat-card {
+        padding: 18px;
+        border-radius: 22px;
+      }
+
+      .stat-label {
+        font: 700 0.8rem/1 "Arial Black", "Bahnschrift", sans-serif;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .stat-value {
+        margin-top: 12px;
+        font: 900 clamp(1.9rem, 4vw, 3rem)/0.95 "Arial Black", "Bahnschrift", sans-serif;
+      }
+
+      .stat-detail {
+        margin-top: 10px;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+
+      .layout {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+        margin-top: 24px;
+        align-items: start;
+      }
+
+      .layout > .panel:last-child {
+        grid-column: 1 / -1;
+      }
+
+      .panel {
+        border-radius: 28px;
+        padding: 24px;
+      }
+
+      .panel-head {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 20px;
+      }
+
+      .panel-head p {
+        margin: 12px 0 0;
+      }
+
+      .podium {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .podium-card {
+        position: relative;
+        overflow: hidden;
+        border-radius: 24px;
+        padding: 22px;
+      }
+
+      .podium-card::after {
+        content: "";
+        position: absolute;
+        inset: auto -15% -35% auto;
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        filter: blur(18px);
+        opacity: 0.34;
+      }
+
+      .podium-card.first {
+        background: linear-gradient(155deg, rgba(255, 213, 106, 0.22), rgba(18, 24, 48, 0.92));
+      }
+
+      .podium-card.first::after {
+        background: var(--gold);
+      }
+
+      .podium-card.second {
+        background: linear-gradient(155deg, rgba(191, 200, 232, 0.2), rgba(18, 24, 48, 0.92));
+      }
+
+      .podium-card.second::after {
+        background: var(--silver);
+      }
+
+      .podium-card.third {
+        background: linear-gradient(155deg, rgba(255, 154, 98, 0.22), rgba(18, 24, 48, 0.92));
+      }
+
+      .podium-card.third::after {
+        background: var(--bronze);
+      }
+
+      .place-pill,
+      .delta-pill {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 54px;
+        padding: 10px 14px;
+        border-radius: 999px;
+        font: 900 0.9rem/1 "Arial Black", "Bahnschrift", sans-serif;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        background: rgba(255, 255, 255, 0.12);
+      }
+
+      .podium-country {
+        margin-top: 18px;
+        font-size: clamp(1.6rem, 4vw, 2.25rem);
+      }
+
+      .podium-points {
+        margin-top: 12px;
+        font: 900 2.8rem/0.95 "Arial Black", "Bahnschrift", sans-serif;
+      }
+
+      .podium-note {
+        margin-top: 10px;
+        color: var(--muted);
+      }
+
+      .comparison-shell {
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        background: rgba(255, 255, 255, 0.03);
+      }
+
+      .comparison-header,
+      .comparison-row {
+        display: grid;
+        grid-template-columns: 84px minmax(180px, 1.4fr) 108px 92px 108px 108px;
+        gap: 14px;
+        align-items: center;
+      }
+
+      .comparison-header {
+        padding: 16px 18px;
+        font: 700 0.82rem/1 "Arial Black", "Bahnschrift", sans-serif;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+        background: rgba(255, 255, 255, 0.05);
+      }
+
+      .comparison-row {
+        padding: 15px 18px;
+        border-top: 1px solid var(--line-soft);
+      }
+
+      .comparison-row:nth-child(even) {
+        background: rgba(255, 255, 255, 0.025);
+      }
+
+      .comparison-row.top {
+        background: linear-gradient(90deg, rgba(255, 61, 154, 0.12), rgba(53, 228, 255, 0.04));
+      }
+
+      .country-name {
+        font-weight: 800;
+      }
+
+      .points-badge {
+        justify-self: start;
+        min-width: 78px;
+        padding: 10px 14px;
+        border-radius: 999px;
+        text-align: center;
+        font: 900 1rem/1 "Arial Black", "Bahnschrift", sans-serif;
+        background: linear-gradient(135deg, rgba(255, 61, 154, 0.18), rgba(53, 228, 255, 0.18));
+      }
+
+      .muted-cell {
+        color: var(--muted);
+      }
+
+      .empty-slot {
+        width: 100%;
+        min-height: 38px;
+        border: 1px dashed rgba(255, 255, 255, 0.18);
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.025);
+      }
+
+      .compare-note {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        margin-top: 18px;
+      }
+
+      .panel-note {
+        margin: 0;
+        padding: 16px 18px;
+        border-left: 3px solid var(--cyan);
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.03);
+      }
+
+      footer {
+        margin-top: 24px;
+        color: var(--muted);
+        text-align: center;
+        font-size: 0.92rem;
+      }
+
+      @media (max-width: 1080px) {
+        .hero,
+        .compare-note {
+          grid-template-columns: 1fr;
+        }
+
+        .layout {
+          grid-template-columns: 1fr;
+        }
+
+        .layout > .panel:last-child {
+          grid-column: auto;
+        }
+
+        .comparison-shell {
+          overflow-x: auto;
+        }
+
+        .comparison-header,
+        .comparison-row {
+          min-width: 760px;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .shell {
+          width: min(100% - 20px, 1240px);
+          padding-top: 18px;
+        }
+
+        .hero,
+        .panel {
+          padding: 18px;
+          border-radius: 22px;
+        }
+
+        .comparison-header,
+        .comparison-row {
+          min-width: 720px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <div>
+          <span class="eyebrow">Fan Ranking Reloaded</span>
+          <h1>Євробачення <span class="hero-accent">"Обо всем понемногу🍉"</span></h1>
+
+        </div>
+        <div class="hero-stats" id="hero-stats"></div>
+      </section>
+
+      <div class="layout">
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <span class="section-tag">Top 3</span>
+              <h2>Локальний подіум</h2>
+
+            </div>
+          </div>
+          <div class="podium" id="podium"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <span class="section-tag">Local vs Eurovision</span>
+              <h2>Порівняння локального і реального рейтингу</h2>
+              <p>Локальні бали вже пораховані. Праворуч — офіційні результати Eurovision 2017.</p>
+            </div>
+          </div>
+          <div class="comparison-shell">
+            <div class="comparison-header">
+              <div>Лок. місце</div>
+              <div>Країна</div>
+              <div>Лок. бали</div>
+              <div>Згадок</div>
+              <div>Офіц. місце</div>
+              <div>Офіц. бали</div>
+            </div>
+            <div id="comparison-table"></div>
+          </div>
+          <div class="compare-note">
+            <p class="panel-note">
+              Для всіх країн з офіційного списку Eurovision 2026, яких не було в локальних балах,
+              у колонці локальних балів поставлено <strong>0</strong>.
+            </p>
+            <p class="panel-note">
+              Офіційний перелік країн взято зі сторінки <strong>All Participants | Vienna 2026</strong>,
+              тому таблиця вже охоплює всі 35 учасників.
+            </p>
+          </div>
+        </section>
+      </div>
+
+      <footer>
+        Дизайн натхненний концертною естетикою Eurovision: темний сценічний фон, неонові акценти, великий титул і табло в стилі шоу.
+      </footer>
+    </main>
+
+    <script>
+      const localRanking = [
+        { country: "Україна", points: 142, appearances: 16, place: 1 },
+        { country: "Румунія", points: 82, appearances: 10, place: 2 },
+        { country: "Чехія", points: 63, appearances: 11, place: 3 },
+        { country: "Молдова", points: 57, appearances: 12, place: 4 },
+        { country: "Албанія", points: 55, appearances: 11, place: 5 },
+        { country: "Польща", points: 51, appearances: 8, place: 6 },
+        { country: "Хорватія", points: 51, appearances: 10, place: 6 },
+        { country: "Франція", points: 49, appearances: 9, place: 8 },
+        { country: "Сербія", points: 46, appearances: 7, place: 9 },
+        { country: "Ізраїль", points: 43, appearances: 8, place: 10 },
+        { country: "Італія", points: 41, appearances: 5, place: 11 },
+        { country: "Мальта", points: 41, appearances: 7, place: 11 },
+        { country: "Болгарія", points: 38, appearances: 6, place: 13 },
+        { country: "Фінляндія", points: 37, appearances: 8, place: 14 },
+        { country: "Австралія", points: 36, appearances: 7, place: 15 },
+        { country: "Норвегія", points: 32, appearances: 8, place: 16 },
+        { country: "Греція", points: 20, appearances: 3, place: 17 },
+        { country: "Данія", points: 16, appearances: 4, place: 18 },
+        { country: "Кіпр", points: 14, appearances: 2, place: 19 },
+        { country: "Німеччина", points: 10, appearances: 3, place: 20 },
+        { country: "Австрія", points: 9, appearances: 2, place: 21 },
+        { country: "Литва", points: 6, appearances: 2, place: 22 },
+        { country: "Швеція", points: 6, appearances: 3, place: 22 }
+      ];
+
+      const escData = {
+        "Болгарія": { place: 1, points: 516 },
+        "Ізраїль": { place: 2, points: 343 },
+        "Румунія": { place: 3, points: 296 },
+        "Австралія": { place: 4, points: 287 },
+        "Італія": { place: 5, points: 281 },
+        "Фінляндія": { place: 6, points: 279 },
+        "Данія": { place: 7, points: 243 },
+        "Молдова": { place: 8, points: 226 },
+        "Україна": { place: 9, points: 221 },
+        "Греція": { place: 10, points: 220 },
+        "Франція": { place: 11, points: 158 },
+        "Польща": { place: 12, points: 150 },
+        "Албанія": { place: 13, points: 145 },
+        "Норвегія": { place: 14, points: 134 },
+        "Хорватія": { place: 15, points: 124 },
+        "Чехія": { place: 16, points: 113 },
+        "Сербія": { place: 17, points: 90 },
+        "Мальта": { place: 18, points: 89 },
+        "Кіпр": { place: 19, points: 75 },
+        "Швеція": { place: 20, points: 51 },
+        "Бельгія": { place: 21, points: 36 },
+        "Литва": { place: 22, points: 22 },
+        "Німеччина": { place: 23, points: 12 },
+        "Австрія": { place: 24, points: 6 },
+        "Велика Британія": { place: 25, points: 1 }
+      };
+
+      const comparisonData = [
+        { country: "Україна", localPlace: 1, localPoints: 142, appearances: 16 },
+        { country: "Румунія", localPlace: 2, localPoints: 82, appearances: 10 },
+        { country: "Чехія", localPlace: 3, localPoints: 63, appearances: 11 },
+        { country: "Молдова", localPlace: 4, localPoints: 57, appearances: 12 },
+        { country: "Албанія", localPlace: 5, localPoints: 55, appearances: 11 },
+        { country: "Польща", localPlace: 6, localPoints: 51, appearances: 8 },
+        { country: "Хорватія", localPlace: 6, localPoints: 51, appearances: 10 },
+        { country: "Франція", localPlace: 8, localPoints: 49, appearances: 9 },
+        { country: "Сербія", localPlace: 9, localPoints: 46, appearances: 7 },
+        { country: "Ізраїль", localPlace: 10, localPoints: 43, appearances: 8 },
+        { country: "Італія", localPlace: 11, localPoints: 41, appearances: 5 },
+        { country: "Мальта", localPlace: 11, localPoints: 41, appearances: 7 },
+        { country: "Болгарія", localPlace: 13, localPoints: 38, appearances: 6 },
+        { country: "Фінляндія", localPlace: 14, localPoints: 37, appearances: 8 },
+        { country: "Австралія", localPlace: 15, localPoints: 36, appearances: 7 },
+        { country: "Норвегія", localPlace: 16, localPoints: 32, appearances: 8 },
+        { country: "Греція", localPlace: 17, localPoints: 20, appearances: 3 },
+        { country: "Данія", localPlace: 18, localPoints: 16, appearances: 4 },
+        { country: "Кіпр", localPlace: 19, localPoints: 14, appearances: 2 },
+        { country: "Німеччина", localPlace: 20, localPoints: 10, appearances: 3 },
+        { country: "Австрія", localPlace: 21, localPoints: 9, appearances: 2 },
+        { country: "Литва", localPlace: 22, localPoints: 6, appearances: 2 },
+        { country: "Швеція", localPlace: 22, localPoints: 6, appearances: 3 },
+        { country: "Азербайджан", localPlace: null, localPoints: 0, appearances: 0 },
+        { country: "Бельгія", localPlace: null, localPoints: 0, appearances: 0 },
+        { country: "Велика Британія", localPlace: null, localPoints: 0, appearances: 0 },
+        { country: "Вірменія", localPlace: null, localPoints: 0, appearances: 0 },
+        { country: "Грузія", localPlace: null, localPoints: 0, appearances: 0 },
+        { country: "Естонія", localPlace: null, localPoints: 0, appearances: 0 },
+        { country: "Латвія", localPlace: null, localPoints: 0, appearances: 0 },
+        { country: "Люксембург", localPlace: null, localPoints: 0, appearances: 0 },
+        { country: "Португалія", localPlace: null, localPoints: 0, appearances: 0 },
+        { country: "Сан-Марино", localPlace: null, localPoints: 0, appearances: 0 },
+        { country: "Чорногорія", localPlace: null, localPoints: 0, appearances: 0 },
+        { country: "Швейцарія", localPlace: null, localPoints: 0, appearances: 0 }
+      ].map(e => ({
+        ...e,
+        realPlace: escData[e.country] ? escData[e.country].place : "",
+        realPoints: escData[e.country] ? escData[e.country].points : ""
+      }));
+
+      const totalPoints = localRanking.reduce((sum, entry) => sum + entry.points, 0);
+      const leader = localRanking[0];
+      const runnerUp = localRanking[1];
+      const leaderGap = leader.points - runnerUp.points;
+
+      const heroStats = [
+        {
+          label: "Переможець",
+          value: leader.country,
+          detail: `${leader.points} локальних балів`
+        },
+        {
+          label: "Відрив лідера",
+          value: `+${leaderGap}`,
+          detail: `Над ${runnerUp.country} у загальному заліку`
+        },
+        {
+          label: "Фан-бали",
+          value: `${totalPoints}`,
+          detail: "Загальний обсяг нарахованих локальних балів"
+        }
+      ];
+
+      document.getElementById("hero-stats").innerHTML = heroStats
+        .map(
+          (stat) => `
+            <article class="stat-card">
+              <div class="stat-label">${stat.label}</div>
+              <div class="stat-value">${stat.value}</div>
+              <div class="stat-detail">${stat.detail}</div>
+            </article>
+          `
+        )
+        .join("");
+
+      const classNames = ["first", "second", "third"];
+      document.getElementById("podium").innerHTML = localRanking
+        .slice(0, 3)
+        .map(
+          (entry, index) => `
+            <article class="podium-card ${classNames[index]}">
+              <span class="place-pill">#${entry.place}</span>
+              <h3 class="podium-country">${entry.country}</h3>
+              <div class="podium-points">${entry.points}</div>
+              <div class="podium-note">Появ у бюлетенях: ${entry.appearances}</div>
+            </article>
+          `
+        )
+        .join("");
+
+      document.getElementById("comparison-table").innerHTML = comparisonData
+        .map(
+          (entry) => `
+            <div class="comparison-row ${entry.localPoints > 0 && entry.localPlace <= 3 ? "top" : ""}">
+              <div>${entry.localPlace ? `#${entry.localPlace}` : "—"}</div>
+              <div class="country-name">${entry.country}</div>
+              <div class="points-badge">${entry.localPoints}</div>
+              <div class="muted-cell">${entry.appearances}</div>
+              <div>${entry.realPlace ? entry.realPlace : '<div class="empty-slot"></div>'}</div>
+              <div>${entry.realPoints ? entry.realPoints : '<div class="empty-slot"></div>'}</div>
+            </div>
+          `
+        )
+        .join("");
+    </script>
+  </body>
+</html>
